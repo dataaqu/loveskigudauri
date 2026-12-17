@@ -63,7 +63,7 @@ export function Header({ t, lang, overlay = false }: { t: Dict; lang: Locale; ov
   }, [langOpen]);
 
   const links = [
-    ["pricing", t.nav.pricing],
+    ["contact", t.nav.pricing],
     ["about", t.nav.about],
     ["gallery", t.nav.gallery],
   ];

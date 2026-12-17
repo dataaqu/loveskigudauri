@@ -8,12 +8,10 @@ import { Gallery } from "@/components/Gallery";
 import { Header } from "@/components/Header";
 import { Loader } from "@/components/Loader";
 import { MobileBar } from "@/components/MobileBar";
-import { Pricing } from "@/components/Pricing";
 import { Weather } from "@/components/Weather";
 import { dictionaries, isLocale, SITE } from "@/lib/i18n";
 import { CONTACT, DURATIONS, PRICES } from "@/lib/lesson";
 import kid from "@/public/img/kid.jpg";
-import ridge from "@/public/img/ridge.webp";
 import lineup from "@/public/img/lineup.jpg";
 
 const TALL = "(max-aspect-ratio: 1/1)";
@@ -69,15 +67,23 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
               <a href="#contact" className="btn btn-primary">
                 {t.hero.cta}
               </a>
-              <a href="#pricing" className="btn btn-snow">
-                {t.hero.prices}
-              </a>
             </div>
           </div>
         </section>
 
-        <Weather t={t.weather} lang={lang} />
-        <Pricing t={t} />
+
+        <section id="contact" className="contact">
+          <div className="wrap booking">
+            <div className="section-head">
+              <h2>{t.book.title}</h2>
+              <p>{t.book.text}</p>
+              <p className="booking-note">
+                {t.pricing.groupNote} {t.pricing.note}
+              </p>
+            </div>
+            <BookingForm t={t} lang={lang} />
+          </div>
+        </section>
 
         <section id="about" className="about">
           <div className="wrap section-head">
@@ -114,23 +120,11 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
             ))}
           </div>
         </section>
-
-        <section id="contact" className="contact">
-          {/* The ridge above New Gudauri, cut out of its photo: the page ends in the mountains at dusk. */}
-          <div className="contact-ridge" aria-hidden>
-            <Image src={ridge} alt="" sizes="(max-width: 760px) 760px, 100vw" />
-          </div>
-          <div className="wrap booking">
-            <div className="section-head">
-              <h2>{t.book.title}</h2>
-              <p>{t.book.text}</p>
-            </div>
-            <BookingForm t={t} lang={lang} />
-          </div>
-        </section>
       </main>
 
-      <Footer t={t.footer} lang={lang} />
+      <Footer t={t.footer} lang={lang}>
+        <Weather t={t.weather} lang={lang} />
+      </Footer>
       <MobileBar label={t.hero.cta} />
       <div className="altimeter" aria-hidden>
         <span />

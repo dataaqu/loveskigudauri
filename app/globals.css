@@ -12,6 +12,7 @@
   --sky-2: #2b5464;
   --sky-3: #3b7186;
   --sky-4: #5594b1;
+  --dusk: #336a7f;
   --ink: #10262e;
   --ink-2: #45606a;
   --snow: #f4f8f9;
@@ -322,11 +323,6 @@ p {
 
 .btn-primary {
   background: var(--bib);
-  color: var(--ink);
-}
-
-.btn-snow {
-  background: #fff;
   color: var(--ink);
 }
 
@@ -644,8 +640,19 @@ p {
   transform: translateX(-50%);
 }
 
+/* The photo melts into the snow of the page. */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 22svh;
+  background: linear-gradient(transparent, rgb(244 248 249 / 0.75) 60%, var(--snow) 97%);
+  pointer-events: none;
+}
+
 .hero-copy {
   position: absolute;
+  z-index: 1;
   inset: calc(var(--ridge) + clamp(3rem, 13svh, 8rem)) 0 auto;
 }
 
@@ -825,17 +832,18 @@ p {
   animation: ld-ski var(--run) linear infinite;
 }
 
-/* Forecast ---------------------------------------------------------------- */
+/* Forecast, on the dark of the footer ------------------------------------- */
 
 .weather {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
   gap: 2.5rem clamp(2rem, 6vw, 6rem);
   align-items: center;
-  padding-top: clamp(3.5rem, 7vw, 6rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
 }
 
 .weather h2 {
+  color: #fff;
   font-size: clamp(1.75rem, calc(var(--u) * 0.28), 2.5rem);
   line-height: 1.2;
 }
@@ -846,7 +854,6 @@ p {
   height: 1.3em;
   margin-inline-start: 0.3em;
   vertical-align: -0.28em;
-  color: var(--sky-3);
 }
 
 .weather p {
@@ -854,7 +861,6 @@ p {
   min-height: 3.2em;
   margin-top: 1rem;
   font-size: 1.1875rem;
-  color: var(--ink-2);
 }
 
 .weather-source {
@@ -862,9 +868,8 @@ p {
   margin-top: 0.75rem;
   padding-block: 0.35rem;
   font-size: 0.875rem;
-  color: var(--ink-2);
   text-decoration: underline;
-  text-decoration-color: var(--line);
+  text-decoration-color: rgb(255 255 255 / 0.4);
   text-underline-offset: 0.3em;
 }
 
@@ -881,15 +886,14 @@ p {
 
 .stations > div {
   line-height: 1.35;
-  color: var(--ink-2);
 }
 
 .stations strong {
   display: block;
   min-height: 1em;
   margin-bottom: 0.4rem;
-  color: var(--ink);
-  font-size: clamp(3rem, calc(var(--u) * 0.6), 5.5rem);
+  color: #fff;
+  font-size: clamp(3rem, calc(var(--u) * 0.48), 4.5rem);
   font-weight: 800;
   font-variation-settings: "SHRP" 100;
   letter-spacing: -0.04em;
@@ -901,7 +905,7 @@ p {
 .stations svg {
   place-self: center;
   width: 100%;
-  max-width: 190px;
+  max-width: 230px;
   height: auto;
   overflow: visible;
 }
@@ -915,18 +919,18 @@ p {
 .run,
 .run-trail {
   fill: none;
-  stroke: var(--line);
+  stroke: rgb(255 255 255 / 0.28);
   stroke-width: 3;
   stroke-linecap: round;
 }
 
 .run-trail {
-  stroke: var(--sky-4);
+  stroke: #fff;
   stroke-dasharray: 1;
 }
 
 .run-skier {
-  color: var(--ink);
+  color: #fff;
 }
 
 .stations:not([data-ready="true"]) :is(.run-trail, .run-skier) {
@@ -952,7 +956,7 @@ p {
   width: 2.1em;
   height: 0.8em;
   border-radius: var(--radius);
-  background: var(--snow-2);
+  background: rgb(255 255 255 / 0.2);
 }
 
 @media (max-width: 1140px) {
@@ -972,7 +976,7 @@ p {
 /* Phones: the slope starts under the top station and ends beside the base. */
 @media (max-width: 520px) {
   .stations {
-    --base: 7.25rem;
+    --base: 8.75rem; /* room for −20°C */
     --gap: 0.75rem;
     --slope: calc(100vw - 2 * var(--gutter) - var(--base) - var(--gap));
     grid-template-columns: minmax(0, 1fr) var(--base);
@@ -1007,206 +1011,6 @@ p {
     stroke-width: 4;
   }
 
-}
-
-/* Prices ------------------------------------------------------------------ */
-
-.rates {
-  display: grid;
-  grid-template:
-    "people list" auto
-    "note list" 1fr
-    ". book" auto / minmax(0, 4fr) minmax(0, 8fr);
-  gap: 1.5rem clamp(2rem, 6vw, 6rem);
-}
-
-.rates-people {
-  grid-area: people;
-}
-
-.rates-people legend {
-  margin-bottom: 1rem;
-  font-size: 1.375rem;
-  font-weight: 750;
-  line-height: 1.25;
-}
-
-.rates-people .choice span {
-  background: var(--snow-2);
-  font-size: 1.1875rem;
-}
-
-.rates-people .choice :checked + span {
-  background: var(--ink);
-}
-
-.rates-people > p,
-.rates-note {
-  max-width: 42ch;
-  color: var(--ink-2);
-  line-height: 1.5;
-}
-
-.rates-people > p {
-  margin-top: 1rem;
-}
-
-.rates-note {
-  grid-area: note;
-  align-self: end;
-  font-size: 1rem;
-}
-
-.rates-list {
-  grid-area: list;
-  display: grid;
-  gap: 0.6rem;
-  min-width: 0;
-}
-
-.rate {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0 1.25rem;
-  min-height: 8rem;
-  padding: 1.25rem clamp(1rem, 2vw, 1.75rem);
-  border-radius: var(--radius);
-  background: var(--snow-2);
-  cursor: pointer;
-  user-select: none;
-  -webkit-user-select: none;
-  transition: background-color 160ms ease;
-}
-
-.rate:has(:checked) {
-  background: var(--bib);
-}
-
-.rate:has(:focus-visible) {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
-
-.rate input {
-  position: absolute;
-  opacity: 0;
-}
-
-.rate svg {
-  color: var(--ink-2);
-}
-
-.rate :checked + svg {
-  color: var(--ink);
-}
-
-.rate-name strong {
-  font-size: 1.375rem;
-  font-weight: 750;
-  line-height: 1.25;
-}
-
-.rate small {
-  display: block;
-  margin-top: 0.3rem;
-  font-size: 1rem;
-  line-height: 1.4;
-  color: var(--ink-2);
-}
-
-.rate:has(:checked) small {
-  color: var(--ink);
-}
-
-.rate-name small {
-  max-width: 40ch;
-  text-wrap: balance;
-}
-
-.rate-price {
-  text-align: end;
-}
-
-.rate-price strong {
-  display: block;
-  font-size: clamp(2.25rem, calc(var(--u) * 0.45), 4.25rem);
-  font-weight: 800;
-  font-variation-settings: "SHRP" 100;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.rate-price em {
-  font-size: 1.25rem;
-  font-style: normal;
-  font-weight: 700;
-}
-
-.rates-book {
-  grid-area: book;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
-}
-
-.rates-book p {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0 0.75rem;
-}
-
-.rates-book strong {
-  font-size: 1.375rem;
-  font-weight: 750;
-}
-
-@media (max-width: 1000px) {
-  .rates {
-    grid-template: "people" "list" "book" "note" / minmax(0, 1fr);
-  }
-
-  .rates-people > p,
-  .rates-note {
-    max-width: 60ch;
-  }
-}
-
-/* Phones: name and price share the first line, the rest goes under them. */
-@media (max-width: 560px) {
-  .rate {
-    gap: 0.3rem 0.75rem;
-    min-height: 0;
-    padding-block: 1.1rem;
-  }
-
-  .rate-name,
-  .rate-price {
-    display: contents;
-  }
-
-  .rate small {
-    grid-column: 2 / -1;
-    margin-top: 0;
-    text-align: start;
-  }
-
-  .rate-name strong {
-    font-size: 1.25rem;
-  }
-
-  .rate-price :is(strong, em) {
-    grid-area: 1 / 3;
-  }
-
-  .rates-book {
-    flex-direction: column;
-    align-items: stretch;
-  }
 }
 
 /* About ------------------------------------------------------------------- */
@@ -1492,44 +1296,12 @@ p {
 /* Booking ----------------------------------------------------------------- */
 
 .contact {
-  --dusk: #336a7f;
-  --ridge-h: max(21.9vw, 11rem);
-  position: relative;
-  margin-top: calc(var(--ridge-h) + var(--space) / 2);
-  scroll-margin-top: 4rem;
-  padding-block: clamp(1.5rem, 3vw, 3rem) clamp(4.5rem, 9vw, 8rem);
-  background: linear-gradient(var(--dusk), var(--sky-2) 45%, var(--sky-1));
-  color: #fff;
+  padding-top: clamp(2rem, 4vw, 4rem);
 }
 
-/* Stands on the top edge of the section and melts into its colour. */
-.contact-ridge {
-  position: absolute;
-  inset: auto 0 calc(100% - 1px);
-  height: var(--ridge-h);
-  pointer-events: none;
-}
-
-.contact-ridge img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 68% 100%;
-}
-
-.contact-ridge::after {
-  content: "";
-  position: absolute;
-  inset: 50% 0 0;
-  background: linear-gradient(transparent, var(--dusk) 96%);
-}
-
-.contact :focus-visible {
-  outline-color: var(--bib);
-}
-
-.contact .section-head p {
-  color: #dbe9ee;
+.contact .section-head .booking-note {
+  max-width: 46ch;
+  font-size: 1rem;
 }
 
 .booking {
@@ -1566,7 +1338,7 @@ p {
   width: 4rem;
   height: 0.9rem;
   border-radius: 1rem;
-  background: #2e5d70;
+  background: var(--snow);
   transform: translateX(-50%);
 }
 
@@ -1725,9 +1497,34 @@ p {
 /* Footer ------------------------------------------------------------------ */
 
 .footer {
+  position: relative;
+  --ridge-h: max(21.9vw, 11rem);
+  margin-top: calc(var(--ridge-h) + var(--space) / 2);
   padding-block: 2.5rem calc(2.5rem + env(safe-area-inset-bottom));
-  background: var(--sky-1);
+  background: linear-gradient(var(--dusk), var(--sky-1));
   color: #dbe9ee;
+}
+
+/* Stands on the top edge of the footer and melts into its colour. */
+.footer-ridge {
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: var(--ridge-h);
+  pointer-events: none;
+}
+
+.footer-ridge img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 68% 100%;
+}
+
+.footer-ridge::after {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  background: linear-gradient(transparent, var(--dusk) 96%);
 }
 
 .footer :focus-visible {
@@ -1874,7 +1671,7 @@ p {
 
 .legal {
   max-width: 860px;
-  padding-block: calc(var(--header) + 4rem) 6rem;
+  padding-block: calc(var(--header) + 4rem) 0;
 }
 
 .legal h1 {
@@ -1930,10 +1727,6 @@ p {
     background: var(--bib-hover);
   }
 
-  .btn-snow:hover {
-    background: var(--snow-2);
-  }
-
   .btn-ink:hover {
     background: var(--sky-1);
   }
@@ -1959,14 +1752,6 @@ p {
   .link:hover,
   .footer nav a:hover {
     text-decoration-color: currentColor;
-  }
-
-  .rate:not(:has(:checked)):hover {
-    background: var(--line);
-  }
-
-  .rates-people .choice :not(:checked) + span:hover {
-    background: var(--line);
   }
 
   .choice :not(:checked) + span:hover {

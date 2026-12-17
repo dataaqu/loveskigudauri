@@ -2,8 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/** Booking shortcut for phones: shown between the hero and the booking section,
- * except where the prices have their own button. */
+/** Booking shortcut for phones: hidden while the hero, the booking form or the footer is in view. */
 export function MobileBar({ label }: { label: string }) {
   const [hidden, setHidden] = useState(true);
 
@@ -16,7 +15,7 @@ export function MobileBar({ label }: { label: string }) {
       }
       setHidden(visible.size > 0);
     });
-    document.querySelectorAll("#top, .rates-book, #contact, .footer").forEach((el) => io.observe(el));
+    document.querySelectorAll("#top, #contact, .footer").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
 

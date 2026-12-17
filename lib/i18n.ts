@@ -18,7 +18,6 @@ const en = {
     line2: "Ski with love.",
     text: "Private lessons in Gudauri with certified instructors, from your first turn to the open slopes above the treeline.",
     cta: "Book a lesson",
-    prices: "See prices",
     alt: "Morning at the foot of the Gudauri slopes, with the gondola climbing the hill",
   },
   weather: {
@@ -44,14 +43,7 @@ const en = {
     ms: "m/s",
   },
   durations: { hour: "1 hour", half: "Half day", full: "Full day" },
-  durationText: {
-    hour: "A quick refresher, or focused work on one thing.",
-    half: "Enough time to build a skill and repeat it.",
-    full: "The most practice, and the most mountain.",
-  },
   pricing: {
-    title: "Lessons and prices",
-    text: "Tell us how many you are and pick a lesson.",
     solo: "One skier",
     group: "Private group",
     groupNote: "A private group of 2 to 4 pays one price for everyone.",
@@ -127,7 +119,6 @@ const ka: Dict = {
     line2: "ისრიალეთ სიყვარულით.",
     text: "კერძო გაკვეთილები გუდაურში სერტიფიცირებულ ინსტრუქტორებთან, პირველი მოხვევიდან ტყის ზონის ზემოთ გაშლილ ფერდობებამდე.",
     cta: "დაჯავშნეთ გაკვეთილი",
-    prices: "ნახეთ ფასები",
     alt: "დილა გუდაურის ფერდობების ძირში, უკან გონდოლა ადის მთაზე",
   },
   weather: {
@@ -153,14 +144,7 @@ const ka: Dict = {
     ms: "მ/წმ",
   },
   durations: { hour: "1 საათი", half: "ნახევარი დღე", full: "მთელი დღე" },
-  durationText: {
-    hour: "უნარების სწრაფი გახსენება ან ერთ დეტალზე მუშაობა.",
-    half: "საკმარისი დრო, რომ ახალი უნარი ისწავლოთ და გაიმეოროთ.",
-    full: "ყველაზე მეტი პრაქტიკა და ყველაზე მეტი მთა.",
-  },
   pricing: {
-    title: "გაკვეთილები და ფასები",
-    text: "მონიშნეთ, რამდენი ხართ, და აირჩიეთ გაკვეთილი.",
     solo: "ერთი მოსწავლე",
     group: "კერძო ჯგუფი",
     groupNote: "2-4 კაციანი კერძო ჯგუფი ერთ საერთო ფასს იხდის.",
@@ -234,7 +218,6 @@ const ru: Dict = {
     line2: "Катайтесь с\u00a0любовью.",
     text: "Частные уроки в Гудаури с сертифицированными инструкторами: от первого поворота до открытых склонов выше линии леса.",
     cta: "Записаться на урок",
-    prices: "Смотреть цены",
     alt: "Утро у подножия склонов Гудаури, вдали поднимается гондола",
   },
   weather: {
@@ -260,14 +243,7 @@ const ru: Dict = {
     ms: "м/с",
   },
   durations: { hour: "1 час", half: "Полдня", full: "Полный день" },
-  durationText: {
-    hour: "Быстро освежить навыки или поработать над одной деталью.",
-    half: "Хватит времени освоить навык и закрепить его.",
-    full: "Больше всего практики и больше всего горы.",
-  },
   pricing: {
-    title: "Уроки и цены",
-    text: "Укажите, сколько вас, и выберите урок.",
     solo: "Один ученик",
     group: "Частная группа",
     groupNote: "Частная группа из 2-4 человек платит одну общую цену.",
@@ -341,7 +317,6 @@ const he: Dict = {
     line2: "גלשו באהבה.",
     text: "שיעורים פרטיים בגודאורי עם מדריכים מוסמכים, מהפנייה הראשונה ועד המדרונות הפתוחים שמעל קו העצים.",
     cta: "הזמנת שיעור",
-    prices: "למחירים",
     alt: "בוקר למרגלות מדרונות גודאורי, והרכבל עולה במעלה ההר",
   },
   weather: {
@@ -367,14 +342,7 @@ const he: Dict = {
     ms: "מ׳/שנ׳",
   },
   durations: { hour: "שעה", half: "חצי יום", full: "יום מלא" },
-  durationText: {
-    hour: "רענון מהיר, או עבודה ממוקדת על דבר אחד.",
-    half: "מספיק זמן ללמוד מיומנות ולתרגל אותה.",
-    full: "הכי הרבה תרגול, והכי הרבה הר.",
-  },
   pricing: {
-    title: "שיעורים ומחירים",
-    text: "סמנו כמה אתם ובחרו שיעור.",
     solo: "גולש יחיד",
     group: "קבוצה פרטית",
     groupNote: "קבוצה פרטית של 2-4 משלמת מחיר אחד לכולם.",

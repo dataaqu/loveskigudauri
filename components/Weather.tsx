@@ -140,7 +140,7 @@ export function Weather({ t, lang }: { t: Dict["weather"]; lang: Locale }) {
         setRiding(true);
         io.disconnect();
       },
-      { threshold: 0.9, rootMargin: "0px 0px -15% 0px" },
+      { threshold: 0.9 },
     );
     io.observe(slope.current);
     return () => io.disconnect();
