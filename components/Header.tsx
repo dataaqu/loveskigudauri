@@ -11,6 +11,7 @@ const NAMES: Record<Locale, [short: string, full: string]> = {
   en: ["EN", "English"],
   ka: ["ქარ", "ქართული"],
   ru: ["РУ", "Русский"],
+  he: ["עב", "עברית"],
 };
 
 export function Header({ t, lang, overlay = false }: { t: Dict; lang: Locale; overlay?: boolean }) {

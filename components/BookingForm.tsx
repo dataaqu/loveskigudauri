@@ -83,7 +83,7 @@ export function BookingForm({ t, lang }: { t: Dict; lang: Locale }) {
         <WhatsappLogo size={24} weight="fill" />
         {f.whatsapp}
       </a>
-      <p className="pass-number">{CONTACT.phone}</p>
+      <p className="pass-number" dir="ltr">{CONTACT.phone}</p>
     </div>
   );
 }

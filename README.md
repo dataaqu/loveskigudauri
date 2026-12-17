@@ -12,7 +12,7 @@ npm run build && npm start
 
 | What | File |
 | --- | --- |
-| All text, in English, Georgian and Russian | `lib/i18n.ts` |
+| All text, in English, Georgian, Russian and Hebrew (right to left) | `lib/i18n.ts` |
 | Prices, phone, the WhatsApp message | `lib/lesson.ts` |
 | Privacy Policy and Terms of Service | `lib/legal.ts` |
 | Colours, type and layout | `app/globals.css` |

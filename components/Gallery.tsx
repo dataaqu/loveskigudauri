@@ -44,7 +44,12 @@ export function Gallery({ t }: { t: Dict["gallery"] }) {
     return () => io.disconnect();
   }, []);
 
-  const slide = (dir: 1 | -1) => strip.current?.scrollBy({ left: dir * strip.current.clientWidth * 0.7 });
+  const slide = (step: 1 | -1) => {
+    const el = strip.current;
+    if (!el) return;
+    const forward = getComputedStyle(el).direction === "rtl" ? -1 : 1;
+    el.scrollBy({ left: step * forward * el.clientWidth * 0.7 });
+  };
 
   return (
     <section ref={section} id="gallery" className="section gallery">

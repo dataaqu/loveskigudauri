@@ -40,7 +40,7 @@ export function localToday() {
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
 
-const INTL: Record<Locale, string> = { en: "en-GB", ka: "ka-GE", ru: "ru-RU" };
+const INTL: Record<Locale, string> = { en: "en-GB", ka: "ka-GE", ru: "ru-RU", he: "he-IL" };
 
 export function formatDate(iso: string, lang: Locale) {
   const [y, m, d] = iso.split("-").map(Number);

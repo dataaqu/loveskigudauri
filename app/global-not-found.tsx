@@ -3,11 +3,12 @@ import "./globals.css";
 
 export const metadata: Metadata = { title: "Page not found | Love Ski Gudauri" };
 
-// This page has no locale to read, so it speaks all three.
+// This page has no locale to read, so it speaks them all.
 const HOME = [
   ["en", "Back to the main page"],
   ["ka", "მთავარ გვერდზე დაბრუნება"],
   ["ru", "Вернуться на главную"],
+  ["he", "חזרה לעמוד הראשי"],
 ];
 
 export default function NotFound() {

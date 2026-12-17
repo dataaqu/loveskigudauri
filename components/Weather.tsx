@@ -183,7 +183,7 @@ export function Weather({ t, lang }: { t: Dict["weather"]; lang: Locale }) {
 
       <div className="stations" data-ready={ready} data-riding={riding}>
         <div>
-          <strong>{reading ? degrees(reading.top) : <span className="skeleton" />}</strong>
+          <strong>{reading ? <bdi dir="ltr">{degrees(reading.top)}</bdi> : <span className="skeleton" />}</strong>
           {t.top}, {altitude(TOP, lang)}&nbsp;{t.metres}
         </div>
         {/* The way down from the top station to the base. */}
@@ -197,7 +197,7 @@ export function Weather({ t, lang }: { t: Dict["weather"]; lang: Locale }) {
           </g>
         </svg>
         <div>
-          <strong>{reading ? degrees(reading.base) : <span className="skeleton" />}</strong>
+          <strong>{reading ? <bdi dir="ltr">{degrees(reading.base)}</bdi> : <span className="skeleton" />}</strong>
           {t.base}, {altitude(BASE, lang)}&nbsp;{t.metres}
         </div>
       </div>

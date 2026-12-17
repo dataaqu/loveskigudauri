@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { dictionaries, isLocale, LOCALES, SITE } from "@/lib/i18n";
+import { dictionaries, dir, isLocale, LOCALES, SITE } from "@/lib/i18n";
 import "../globals.css";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -31,7 +31,7 @@ export default async function Layout({ children, params }: Props & { children: R
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
   return (
-    <html lang={lang} data-scroll-behavior="smooth" suppressHydrationWarning>
+    <html lang={lang} dir={dir(lang)} data-scroll-behavior="smooth" suppressHydrationWarning>
       <body>
         <a href="#main" className="skip">
           {dictionaries[lang].skip}
