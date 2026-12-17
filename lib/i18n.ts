@@ -3,7 +3,7 @@ export type Locale = (typeof LOCALES)[number];
 export const isLocale = (v: string): v is Locale => (LOCALES as readonly string[]).includes(v);
 export const dir = (l: Locale) => (l === "he" ? "rtl" : "ltr");
 
-export const SITE = "https://loveskigudauri.com";
+export const SITE = "https://www.loveski.ge";
 
 const en = {
   meta: {

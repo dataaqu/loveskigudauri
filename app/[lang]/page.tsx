@@ -30,7 +30,7 @@ export default async function Page({ params }: { params: Promise<{ lang: string 
     name: "Love Ski Gudauri",
     description: t.meta.description,
     url: `${SITE}/${lang}`,
-    image: `${SITE}/og.jpg`,
+    image: `${SITE}/og/${lang}.jpg`,
     telephone: CONTACT.phone,
     address: { "@type": "PostalAddress", addressLocality: "Gudauri", addressCountry: "GE" },
     makesOffer: (["solo", "group"] as const).flatMap((kind) =>

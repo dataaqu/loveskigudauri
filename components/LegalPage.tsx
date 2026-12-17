@@ -5,15 +5,18 @@ import { Footer } from "./Footer";
 import { Header } from "./Header";
 import { dictionaries, isLocale, LOCALES } from "@/lib/i18n";
 import { legal } from "@/lib/legal";
+import { share } from "@/lib/share";
 
 type Kind = keyof typeof legal;
 const SLUG: Record<Kind, string> = { privacy: "privacy-policy", terms: "terms-of-service" };
 
 export function legalMetadata(kind: Kind, lang: string): Metadata {
   if (!isLocale(lang)) notFound();
+  const title = `${legal[kind][lang].title} | Love Ski Gudauri`;
   return {
-    title: `${legal[kind][lang].title} | Love Ski Gudauri`,
+    title,
     description: undefined,
+    ...share(lang, `/${lang}/${SLUG[kind]}`, title),
     alternates: {
       canonical: `/${lang}/${SLUG[kind]}`,
       languages: Object.fromEntries(LOCALES.map((l) => [l, `/${l}/${SLUG[kind]}`])),

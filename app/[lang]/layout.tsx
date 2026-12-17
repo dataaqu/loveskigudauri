@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { dictionaries, dir, isLocale, LOCALES, SITE } from "@/lib/i18n";
+import { share } from "@/lib/share";
 import "../globals.css";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -22,8 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       canonical: `/${lang}`,
       languages: { ...Object.fromEntries(LOCALES.map((l) => [l, `/${l}`])), "x-default": "/en" },
     },
-    openGraph: { title, description, url: `/${lang}`, siteName: "Love Ski Gudauri", type: "website", images: ["/og.jpg"] },
-    twitter: { card: "summary_large_image" },
+    ...share(lang, `/${lang}`, title),
   };
 }
 

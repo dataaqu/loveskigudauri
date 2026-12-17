@@ -18,6 +18,7 @@ npm run build && npm start
 | Colours, type and layout | `app/globals.css` |
 | Loader (wordmark and skier) and how long it stays | `components/Loader.tsx` |
 | Photos | `public/img` |
+| Title, text and picture shown when a page is shared | `meta` in `lib/i18n.ts`, `lib/share.ts`, `public/og` |
 
 ## How booking works
 
